@@ -18,18 +18,39 @@ async function embed(text) {
   return res.data[0].embedding;
 }
 
+// app.post("/search", async (req, res) => {
+//   const { query } = req.body;
+
+//   const vector = await embed(query);
+
+//   const { data } = await supabase.rpc("match_products", {
+//     query_embedding: vector,
+//     match_threshold: 0.2,
+//     match_count: 10
+//   });
+
+//   res.json(data);
+// });
+
 app.post("/search", async (req, res) => {
-  const { query } = req.body;
+  try {
+    const { query } = req.body;
 
-  const vector = await embed(query);
+    const vector = await embed(query);
 
-  const { data } = await supabase.rpc("match_products", {
-    query_embedding: vector,
-    match_threshold: 0.2,
-    match_count: 10
-  });
+    const { data, error } = await supabase.rpc("match_products", {
+      query_embedding: vector,
+      match_threshold: 0.2,
+      match_count: 10
+    });
 
-  res.json(data);
+    if (error) return res.status(500).json(error);
+
+    res.json(data || []);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Search failed" });
+  }
 });
 
 app.listen(3000, () => {

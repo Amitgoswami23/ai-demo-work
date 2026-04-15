@@ -16,17 +16,23 @@ bot.on("message", async (msg) => {
 
     const products = res.data;
 
-    if (!products.length) {
-      return bot.sendMessage(chatId, "No products found");
+    // if (!products.length) {
+    //   return bot.sendMessage(chatId, "No products found");
+    // }
+
+    if (!products || products.length === 0) {
+        return bot.sendMessage(chatId, "No products found");
     }
 
     const p = products[0];
 
-    bot.sendPhoto(chatId, p.images[0], {
-      caption: `
-${p.name}
-💰 $${p.price}
-🔗 ${p.url}
+    const image = p.images?.[0] || "https://via.placeholder.com/300";
+
+    bot.sendPhoto(chatId, image, {
+        caption: `
+        ${p.name}
+    💰 $${p.price}
+    🔗 ${p.url}
       `
     });
   } catch (err) {

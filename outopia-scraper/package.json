@@ -14,7 +14,9 @@
     "@supabase/supabase-js": "^2.103.1",
     "axios": "^1.15.0",
     "dotenv": "^17.4.2",
+    "express": "^5.2.1",
     "fs": "^0.0.1-security",
+    "node-telegram-bot-api": "^0.67.0",
     "openai": "^6.34.0",
     "playwright": "^1.59.1"
   }
